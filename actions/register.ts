@@ -6,12 +6,12 @@ import { hash } from "bcryptjs";
 
 export const registerAction = async (data: z.infer<typeof RegisterSchema>) => {
   try {
-    const validedData = RegisterSchema.parse(data);
-    if (!validedData) {
+    const validatedData = RegisterSchema.parse(data);
+    if (!validatedData) {
       return { error: "Invalid data" };
     }
 
-    const { email, name, password, passwordConfirmation } = validedData;
+    const { email, name, password, passwordConfirmation } = validatedData;
 
     if (password !== passwordConfirmation) {
       return { error: "Passwords do not match" };
