@@ -1,20 +1,32 @@
-import { auth } from '@/auth';
+"use client";
+import { useSession } from 'next-auth/react';
 import React from 'react';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { LogOut, ChevronUp } from 'lucide-react';
+import SignOutButton from './SignOutButton';
 
 interface SidebarFooterProps {
     open: boolean;
 }
 
-const SidebarFooter = async ({ open }: SidebarFooterProps) => {
-    const session = await auth();
+const SidebarFooter = ({ open }: SidebarFooterProps) => {
+    const { data: session, status } = useSession();
     
     const userInitials = session?.user?.name
         ?.split(' ')
         .map(word => word[0])
         .join('')
         .toUpperCase() || 'U';
+
+    if (status === "loading") {
+        return (
+            <div className="border-t border-slate-700 p-4">
+                <div className="animate-pulse">
+                    <div className="w-10 h-10 bg-slate-600 rounded-full"></div>
+                </div>
+            </div>
+        );
+    }
 
     return (
         <div className="border-t border-slate-700 p-4">
@@ -43,14 +55,11 @@ const SidebarFooter = async ({ open }: SidebarFooterProps) => {
                                     {session?.user?.email || 'user@example.com'}
                                 </p>
                             </div>
-                            <button className="text-slate-400 hover:text-white transition-colors p-1">
-                                <LogOut className="w-4 h-4" />
-                            </button>
+                            <SignOutButton />
                         </div>
                     </div>
                 )}
 
-                {/* Tooltip for collapsed state */}
                 {!open && (
                     <div className="absolute left-full ml-2 px-3 py-2 bg-slate-900 text-white text-sm rounded-lg opacity-0 hover:opacity-100 transition-opacity duration-200 pointer-events-none z-50 whitespace-nowrap">
                         <div className="font-medium">{session?.user?.name || 'User'}</div>

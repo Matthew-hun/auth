@@ -1,12 +1,13 @@
 "use client";
 import AppSidebar from "./components/menu/Sidebar";
 import { useState } from "react";
+import { useSidebar } from "./hooks/useSidebar";
 
 export default function Home() {
-  const [sidebarOpen, setSidebarOpen] = useState<boolean>(true);
+  const {isOpen, setIsOpen} = useSidebar();
   return (
     <div className="w-screen h-screen">
-      <AppSidebar open={sidebarOpen} setOpen={setSidebarOpen}/>
+      <AppSidebar open={isOpen} setOpen={setIsOpen}/>
     </div>
   );
 }

@@ -1,0 +1,4 @@
+Get Friend code - Toast
+Send Friend request
+Team Manager - Team ready - Avatar fix
+Pending Requests - accept all - deny all - get
